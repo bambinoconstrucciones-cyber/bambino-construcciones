@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="title">
+  <title id="title">Ilustración de prueba de construcción y refacciones</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dceaf2"/><stop offset="1" stop-color="#f6eee1"/></linearGradient>
+    <linearGradient id="house" x2="0" y2="1"><stop stop-color="#fffdf7"/><stop offset="1" stop-color="#ded4c5"/></linearGradient>
+  </defs>
+  <rect width="900" height="640" fill="url(#sky)"/>
+  <circle cx="732" cy="117" r="56" fill="#f4cc7d" opacity=".85"/>
+  <path d="M0 486h900v154H0z" fill="#c8b69e"/>
+  <path d="m192 284 256-171 262 171v235H192z" fill="url(#house)" stroke="#a98e6b" stroke-width="12" stroke-linejoin="round"/>
+  <path d="m155 286 294-205 300 205-27 35-273-187-268 187z" fill="#b96942"/>
+  <rect x="261" y="328" width="128" height="180" fill="#c89a64" stroke="#9b754f" stroke-width="8"/>
+  <rect x="471" y="322" width="159" height="111" fill="#bdd5dc" stroke="#a98e6b" stroke-width="8"/>
+  <path d="M550 322v111m-79-55h159" stroke="#fff" stroke-width="8"/>
+  <path d="M95 470h690" stroke="#8a765e" stroke-width="8" opacity=".6"/>
+  <rect x="30" y="566" width="245" height="40" rx="20" fill="#fffdf8" opacity=".9"/>
+  <text x="152" y="592" text-anchor="middle" fill="#604c39" font-family="Arial,sans-serif" font-size="17" font-weight="700">IMAGEN ILUSTRATIVA DE PRUEBA</text>
+</svg>

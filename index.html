@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="Bambino Construcciones. Muebles de melamina y pino, electricidad y soluciones para tu hogar en Azul, Buenos Aires.">
+  <title>Bambino Construcciones | Muebles y soluciones para tu hogar</title>
+  <link rel="icon" type="image/png" href="assets/logo-tab.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #171717;
+      --muted: #6f6b67;
+      --line: #e9e5e0;
+      --paper: #fff;
+      --canvas: #f7f6f4;
+      --orange: #f58200;
+      --orange-dark: #d66b00;
+      --orange-pale: #fff0df;
+      --shadow: 0 18px 50px rgba(27, 24, 21, .08);
+      font-family: "DM Sans", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1160px, calc(100% - 44px)); margin: 0 auto; }
+    .site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid rgba(233,229,224,.8); background: rgba(255,255,255,.92); backdrop-filter: blur(18px); }
+    .header-inner { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; min-width: 210px; align-items: center; gap: 11px; }
+    .brand img { width: 49px; height: 49px; border-radius: 50%; object-fit: cover; background: #111; }
+    .brand-copy { display: grid; gap: 3px; }
+    .brand-copy strong { font-family: Manrope, sans-serif; font-size: 13px; letter-spacing: .075em; }
+    .brand-copy span { color: var(--muted); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+    .main-nav { display: flex; align-items: center; gap: clamp(13px, 2vw, 25px); }
+    .main-nav a { color: #4a4642; font-size: 12px; font-weight: 600; transition: color .16s; }
+    .main-nav a:hover { color: var(--orange-dark); }
+    .header-actions { display: flex; align-items: center; gap: 9px; }
+    .cart-button, .menu-button { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 8px; padding: 0 13px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: #fff; font-size: 12px; font-weight: 700; }
+    .cart-count { display: grid; min-width: 20px; height: 20px; place-items: center; padding: 0 4px; border-radius: 50px; color: #fff; background: var(--orange); font-size: 10px; }
+    .menu-button { display: none; width: 40px; padding: 0; font-size: 18px; }
+    .hero { position: relative; overflow: hidden; padding: 92px 0 86px; color: #fff; background: radial-gradient(ellipse at 82% 30%, rgba(245,130,0,.24), transparent 34%), linear-gradient(115deg, #151515 0%, #211e1a 56%, #171717 100%); }
+    .hero::after { position: absolute; right: -80px; bottom: -240px; width: 520px; height: 520px; border: 1px solid rgba(245,130,0,.15); border-radius: 50%; box-shadow: 0 0 0 35px rgba(245,130,0,.025), 0 0 0 78px rgba(245,130,0,.025); content: ""; pointer-events: none; }
+    .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(250px, .75fr); gap: 50px; align-items: center; }
+    .eyebrow { margin: 0 0 15px; color: #ffad4b; font-size: 10px; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: Manrope, sans-serif; }
+    .hero h1 { max-width: 680px; margin-bottom: 20px; font-size: clamp(38px, 6vw, 68px); font-weight: 700; letter-spacing: -.055em; line-height: 1.03; }
+    .hero h1 em { color: #ff9a26; font-style: normal; }
+    .hero-copy { max-width: 580px; margin-bottom: 28px; color: #d0cbc5; font-size: 16px; line-height: 1.7; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px; padding: 0 18px; border: 1px solid transparent; border-radius: 8px; font-size: 12px; font-weight: 750; transition: transform .16s, background .16s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: #171717; background: #ff9b2f; }
+    .button-primary:hover { background: #ffad4b; }
+    .button-light { border-color: rgba(255,255,255,.25); color: #fff; background: transparent; }
+    .button-light:hover { background: rgba(255,255,255,.08); }
+    .hero-mark { display: grid; justify-items: center; }
+    .hero-mark img { width: min(340px, 100%); filter: drop-shadow(0 20px 28px rgba(0,0,0,.32)); }
+    .hero-note { margin: 14px 0 0; color: #aaa39b; font-size: 10px; letter-spacing: .14em; text-align: center; text-transform: uppercase; }
+    .trust-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; border-bottom: 1px solid var(--line); background: var(--line); }
+    .trust-item { display: flex; min-height: 82px; align-items: center; justify-content: center; gap: 10px; padding: 15px; background: #fff; }
+    .trust-icon { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 9px; color: var(--orange-dark); background: var(--orange-pale); font-size: 16px; }
+    .trust-item strong { display: block; font-size: 12px; }
+    .trust-item span:last-child { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+    .section { padding: 82px 0; }
+    .section-muted { background: var(--canvas); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 28px; }
+    .section-head h2 { margin: 0; font-size: clamp(27px, 4vw, 38px); letter-spacing: -.045em; }
+    .section-head p { max-width: 500px; margin: 9px 0 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .section-kicker { margin-bottom: 9px; color: var(--orange-dark); font-size: 10px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .8fr); gap: 56px; align-items: center; }
+    .about-copy h2 { max-width: 590px; margin: 0 0 16px; font-size: clamp(28px, 4vw, 42px); letter-spacing: -.05em; line-height: 1.12; }
+    .about-copy p { color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .about-card { padding: 27px; border: 1px solid #28231f; border-radius: 14px; color: #fff; background: #1b1917; box-shadow: var(--shadow); }
+    .about-card .big-mark { color: var(--orange); font-size: 34px; }
+    .about-card h3 { margin: 14px 0 9px; font-size: 19px; }
+    .about-card p { margin: 0; color: #c2bcb5; font-size: 12px; line-height: 1.75; }
+    .services-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 13px; }
+    .service-card { display: flex; min-height: 188px; flex-direction: column; padding: 21px; border: 1px solid var(--line); border-radius: 12px; background: #fff; transition: transform .18s, box-shadow .18s; }
+    .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .service-icon { display: grid; width: 39px; height: 39px; place-items: center; margin-bottom: 21px; border-radius: 10px; color: var(--orange-dark); background: var(--orange-pale); font-size: 18px; }
+    .service-card h3 { margin: 0 0 8px; font-size: 15px; }
+    .service-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .service-price { display: inline-flex; align-self: flex-start; margin-top: auto; padding: 6px 9px; border-radius: 30px; color: #8e4a00; background: #fff4e8; font-size: 10px; font-weight: 700; }
+    .works-grid, .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 17px; }
+    .work-card, .product-card { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 7px 22px rgba(20,18,16,.035); }
+    .work-image, .product-image { display: grid; width: 100%; aspect-ratio: 1.42; place-items: center; overflow: hidden; color: #9c9389; background: linear-gradient(135deg,#ece8e2,#f8f6f2); }
+    .work-image img, .product-image img { width: 100%; height: 100%; object-fit: cover; }
+    .image-fallback { font-size: 34px; }
+    .work-info, .product-info { padding: 17px; }
+    .work-category, .product-category { color: var(--orange-dark); font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .work-info h3, .product-info h3 { margin: 7px 0 6px; font-size: 16px; }
+    .work-info p, .product-info p { min-height: 34px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .work-bottom, .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 15px; }
+    .work-price, .product-price { color: #27231f; font-size: 12px; font-weight: 800; }
+    .small-link { color: var(--orange-dark); font-size: 11px; font-weight: 750; }
+    .empty-note, .load-note { grid-column: 1 / -1; padding: 31px; border: 1px dashed #d9d3ca; border-radius: 11px; color: var(--muted); background: rgba(255,255,255,.68); font-size: 13px; line-height: 1.7; text-align: center; }
+    .gallery-filters, .store-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 19px; }
+    .filter-chip { min-height: 34px; padding: 0 13px; border: 1px solid var(--line); border-radius: 30px; color: #58534e; background: #fff; font-size: 10px; font-weight: 700; }
+    .filter-chip.active, .filter-chip:hover { border-color: var(--ink); color: #fff; background: var(--ink); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+    .gallery-tile { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: 10px; background: #e9e5df; }
+    .gallery-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+    .gallery-tile:hover img { transform: scale(1.05); }
+    .gallery-caption { position: absolute; inset: auto 0 0; padding: 29px 12px 12px; color: #fff; background: linear-gradient(transparent,rgba(0,0,0,.72)); font-size: 11px; font-weight: 700; }
+    .store-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 18px; }
+    .store-search { width: min(300px,100%); min-height: 40px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; outline: none; background: #fff; }
+    .store-search:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(245,130,0,.12); }
+    .product-bottom button { min-height: 34px; padding: 0 11px; border: 0; border-radius: 7px; color: #1b1712; background: #ffab4a; font-size: 10px; font-weight: 800; }
+    .product-bottom button:hover { background: #ffbf72; }
+    .product-bottom button:disabled { cursor: not-allowed; color: #777; background: #ece9e5; }
+    .store-caption { margin: -5px 0 20px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .contact-grid { display: grid; grid-template-columns: minmax(0,.8fr) minmax(300px,1.2fr); gap: 25px; }
+    .contact-card { padding: 27px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+    .contact-card h3 { margin: 0 0 17px; font-size: 18px; }
+    .contact-line { display: flex; gap: 12px; margin: 15px 0; }
+    .contact-line-icon { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 9px; color: var(--orange-dark); background: var(--orange-pale); }
+    .contact-line strong { display: block; font-size: 12px; }
+    .contact-line span, .contact-line a { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .social-link { min-height: 35px; padding: 0 12px; border: 1px solid var(--line); border-radius: 30px; color: #413c37; font-size: 10px; font-weight: 700; }
+    .social-link:hover { border-color: var(--orange); color: var(--orange-dark); }
+    .map-frame { width: 100%; min-height: 370px; border: 0; border-radius: 13px; background: #eee; }
+    .contact-cta { margin-top: 17px; }
+    .site-footer { padding: 28px 0; color: #d5d0ca; background: #171615; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-brand { display: flex; align-items: center; gap: 10px; }
+    .footer-brand img { width: 38px; height: 38px; border-radius: 50%; }
+    .footer-brand strong { color: #fff; font-size: 11px; letter-spacing: .07em; }
+    .footer-inner p { margin: 0; color: #aaa49e; font-size: 10px; }
+    .admin-link { color: #aaa49e; font-size: 10px; }
+    .admin-link:hover { color: #ffad4b; }
+    .cart-dialog, .admin-dialog { width: min(590px, calc(100% - 24px)); max-height: min(86vh, 760px); padding: 0; border: 0; border-radius: 14px; box-shadow: 0 25px 85px rgba(0,0,0,.28); }
+    .cart-dialog::backdrop, .admin-dialog::backdrop { background: rgba(18,16,14,.62); backdrop-filter: blur(3px); }
+    .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 20px 22px; border-bottom: 1px solid var(--line); }
+    .dialog-head h2 { margin: 0; font-size: 19px; }
+    .dialog-head p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+    .close-button { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: #fff; font-size: 18px; }
+    .cart-body, .admin-body { max-height: 62vh; overflow-y: auto; padding: 18px 22px; }
+    .cart-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .cart-row strong { display: block; font-size: 12px; }
+    .cart-row span { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+    .cart-controls { display: flex; align-items: center; gap: 7px; }
+    .cart-controls button { display: grid; width: 27px; height: 27px; place-items: center; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+    .cart-total { display: flex; justify-content: space-between; gap: 15px; padding: 17px 0; font-size: 13px; font-weight: 800; }
+    .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; padding: 16px 22px 21px; }
+    .admin-page { min-height: 100vh; padding: 34px 0 70px; background: var(--canvas); }
+    .admin-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+    .admin-top a { color: var(--orange-dark); font-size: 12px; font-weight: 700; }
+    .admin-panel { padding: 24px; border: 1px solid var(--line); border-radius: 13px; background: #fff; box-shadow: var(--shadow); }
+    .admin-panel h1 { margin: 0; font-size: 26px; letter-spacing: -.04em; }
+    .admin-panel > p { margin: 8px 0 22px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .admin-form { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; padding: 18px 0 24px; border-bottom: 1px solid var(--line); }
+    .admin-field { display: grid; gap: 6px; color: #45413d; font-size: 10px; font-weight: 700; }
+    .admin-field.full { grid-column: 1 / -1; }
+    .admin-field input, .admin-field select, .admin-field textarea { width: 100%; min-height: 39px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
+    .admin-field textarea { min-height: 90px; resize: vertical; }
+    .admin-field input[type="file"] { padding: 7px; }
+    .admin-field input[type="checkbox"] { width: auto; min-height: initial; margin-right: 6px; accent-color: var(--orange); }
+    .admin-check { display: flex; align-items: center; gap: 5px; font-weight: 600; }
+    .admin-hint { color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .admin-form-actions { display: flex; flex-wrap: wrap; gap: 8px; grid-column: 1 / -1; }
+    .admin-list { display: grid; gap: 10px; margin-top: 17px; }
+    .admin-work-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px; border: 1px solid var(--line); border-radius: 8px; }
+    .admin-work-row strong { display: block; font-size: 12px; }
+    .admin-work-row span { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+    .admin-work-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .admin-work-actions button { min-height: 31px; padding: 0 9px; border: 1px solid var(--line); border-radius: 6px; background: #fff; font-size: 10px; font-weight: 700; }
+    .admin-status { min-height: 18px; margin: 10px 0 0; color: var(--orange-dark); font-size: 11px; }
+    .admin-login { width: min(460px, calc(100% - 36px)); margin: 12vh auto 0; }
+    .whatsapp-float { position: fixed; right: 20px; bottom: 20px; z-index: 15; display: grid; width: 54px; height: 54px; place-items: center; border-radius: 50%; color: #fff; background: #20b76b; box-shadow: 0 8px 24px rgba(0,0,0,.2); font-size: 23px; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 900px) {
+      .main-nav { gap: 12px; }
+      .main-nav a { font-size: 10px; }
+      .brand { min-width: 175px; }
+      .services-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .gallery-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 32px, 560px); }
+      .header-inner { min-height: 66px; }
+      .brand { min-width: 0; }
+      .brand img { width: 42px; height: 42px; }
+      .brand-copy strong { font-size: 11px; }
+      .brand-copy span { font-size: 8px; }
+      .menu-button { display: inline-flex; }
+      .main-nav { position: absolute; top: 65px; left: 0; right: 0; display: none; align-items: stretch; padding: 10px 16px 15px; border-bottom: 1px solid var(--line); background: #fff; box-shadow: 0 13px 20px rgba(0,0,0,.06); }
+      .main-nav.open { display: grid; }
+      .main-nav a { padding: 10px 6px; font-size: 12px; }
+      .header-actions { gap: 6px; }
+      .cart-button { min-height: 37px; padding: 0 8px; font-size: 10px; }
+      .hero { padding: 61px 0 55px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 25px; }
+      .hero h1 { max-width: 560px; font-size: clamp(39px,12vw,59px); }
+      .hero-copy { font-size: 14px; }
+      .hero-mark img { width: 210px; }
+      .hero-note { font-size: 8px; }
+      .trust-item { min-height: 74px; gap: 7px; padding: 8px 4px; }
+      .trust-icon { width: 29px; height: 29px; font-size: 13px; }
+      .trust-item strong { font-size: 9px; }
+      .trust-item span:last-child { font-size: 8px; }
+      .section { padding: 58px 0; }
+      .section-head { display: block; }
+      .section-head > .button { margin-top: 16px; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 20px; }
+      .services-grid { gap: 9px; }
+      .service-card { min-height: 170px; padding: 15px; }
+      .service-card h3 { font-size: 13px; }
+      .works-grid, .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+      .work-info, .product-info { padding: 12px; }
+      .work-info h3, .product-info h3 { font-size: 13px; }
+      .work-info p, .product-info p { font-size: 10px; }
+      .work-price, .product-price { font-size: 10px; }
+      .product-bottom button { padding: 0 8px; font-size: 9px; }
+      .gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+      .map-frame { min-height: 300px; }
+      .contact-card { padding: 20px; }
+      .footer-inner { flex-wrap: wrap; }
+      .footer-inner p { order: 3; width: 100%; }
+    }
+    @media (max-width: 390px) {
+      .brand-copy strong { font-size: 10px; }
+      .cart-button { gap: 4px; }
+      .cart-label { display: none; }
+      .trust-icon { display: none; }
+      .admin-form { grid-template-columns: 1fr; }
+      .admin-field.full, .admin-form-actions { grid-column: 1; }
+      .admin-panel { padding: 17px; }
+      .admin-work-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="site-root"></div>
+  <a class="whatsapp-float" id="whatsapp-float" href="#" target="_blank" rel="noopener noreferrer" aria-label="Escribir a Bambino Construcciones por WhatsApp">WA</a>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script>
+    (() => {
+      "use strict";
+      const config = window.BAMBINO_SITE_CONFIG || {};
+      const STORE_BUCKET = "bambino-site-public";
+      const WORK_CATEGORIES = ["Muebles de melamina", "Muebles de pino", "Electricidad", "Otros trabajos"];
+      const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/heic", "image/heif", "image/avif", "image/bmp"]);
+      const root = document.getElementById("site-root");
+      const money = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 });
+      const whatsappNumber = String(config.whatsapp || "").replace(/\D/g, "");
+      let supabaseClient = null;
+      let products = [];
+      let works = [];
+      let storeCategory = "Todos";
+      let galleryCategory = "Todos";
+      let storeSearch = "";
+      let cart = new Map();
+      let adminUser = null;
+      let adminWorks = [];
+
+      const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+      const whatsappUrl = (message = "Hola, quiero hacer una consulta sobre sus trabajos.") =>
+        `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+      const formatPrice = (value) => Number(value) > 0 ? money.format(Number(value)) : "Consultar precio";
+      const publicImageUrl = (path) => {
+        if (/^assets[\\/]/i.test(path)) return path.replace(/\\/g, "/");
+        return supabaseClient
+          ? supabaseClient.storage.from(STORE_BUCKET).getPublicUrl(path).data.publicUrl
+          : "";
+      };
+      const photoMarkup = (paths, alt, className = "") => {
+        const path = Array.isArray(paths) ? paths[0] : "";
+        return path
+          ? `<div class="${className}"><img src="${escapeHtml(publicImageUrl(path))}" alt="${escapeHtml(alt)}" loading="lazy"></div>`
+          : `<div class="${className} image-fallback" aria-label="Foto próximamente">✦</div>`;
+      };
+
+      function renderShell() {
+        const socials = [
+          ["Facebook", config.socials?.facebook],
+          ["Instagram", config.socials?.instagram],
+          ["TikTok", config.socials?.tiktok]
+        ].filter(([, url]) => Boolean(url));
+        root.innerHTML = `
+          <header class="site-header">
+            <div class="wrap header-inner">
+              <a class="brand" href="#inicio" aria-label="Bambino Construcciones, inicio">
+                <img src="assets/logo.png" alt="Logo de Bambino Construcciones">
+                <span class="brand-copy"><strong>BAMBINO CONSTRUCCIONES</strong><span>Diseño · Oficio · Confianza</span></span>
+              </a>
+              <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+                <a href="#inicio">Inicio</a><a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a>
+                <a href="#trabajos">Trabajos</a><a href="fotos.html">Fotos</a><a href="tienda.html">Tienda</a><a href="#contacto">Contacto</a>
+              </nav>
+              <div class="header-actions">
+                <button class="menu-button" type="button" data-menu aria-label="Abrir navegación" aria-expanded="false">☰</button>
+              </div>
+            </div>
+          </header>
+          <main>
+            <section class="hero" id="inicio">
+              <div class="wrap hero-inner">
+                <div>
+                  <p class="eyebrow">Bambino Construcciones · Azul, Buenos Aires</p>
+                  <h1>Ideas que se convierten en <em>espacios para vivir.</em></h1>
+                  <p class="hero-copy">Muebles de melamina y pino, trabajos de electricidad y soluciones pensadas para tu casa. Contanos tu idea y la hacemos realidad.</p>
+                  <div class="hero-actions">
+                    <a class="button button-primary" href="tienda.html">Explorar productos <span aria-hidden="true">→</span></a>
+                    <a class="button button-light" href="${escapeHtml(whatsappUrl())}" target="_blank" rel="noopener noreferrer">Hablemos por WhatsApp</a>
+                  </div>
+                </div>
+                <div class="hero-mark"><img src="assets/logo.png" alt=""><p class="hero-note">Hecho con compromiso en Azul</p></div>
+              </div>
+            </section>
+            <div class="trust-row" aria-label="Información del servicio">
+              <div class="trust-item"><span class="trust-icon" aria-hidden="true">⌂</span><div><strong>Soluciones a medida</strong><span>Proyectos pensados para vos</span></div></div>
+              <div class="trust-item"><span class="trust-icon" aria-hidden="true">✦</span><div><strong>Atención cercana</strong><span>Hablamos directo por WhatsApp</span></div></div>
+              <div class="trust-item"><span class="trust-icon" aria-hidden="true">⌖</span><div><strong>Estamos en Azul</strong><span>Buenos Aires, Argentina</span></div></div>
+            </div>
+            <section class="section" id="nosotros">
+              <div class="wrap about-grid">
+                <div class="about-copy">
+                  <p class="section-kicker">Sobre Bambino</p>
+                  <h2>Un equipo que transforma ideas en trabajos bien hechos.</h2>
+                  <p>En Bambino Construcciones realizamos muebles de melamina, muebles de pino, trabajos de electricidad y muchas otras soluciones para tu hogar o proyecto.</p>
+                  <p>Nos gusta escuchar lo que necesitás, asesorarte y encontrar una propuesta que se adapte a tu espacio. Estamos en Azul, provincia de Buenos Aires.</p>
+                  <a class="small-link" href="#contacto">Conocé cómo contactarnos →</a>
+                </div>
+                <div class="about-card"><span class="big-mark" aria-hidden="true">✳</span><h3>Tu proyecto, en buenas manos.</h3><p>Atención personalizada desde la primera consulta hasta los detalles finales. Pedí tu presupuesto sin compromiso.</p></div>
+              </div>
+            </section>
+            <section class="section section-muted" id="servicios">
+              <div class="wrap">
+                <div class="section-head"><div><p class="section-kicker">Qué hacemos</p><h2>Servicios y soluciones</h2><p>Trabajos a medida para mejorar tus espacios. Consultanos para definir materiales, medidas y precio.</p></div></div>
+                <div class="services-grid">
+                  <article class="service-card"><span class="service-icon" aria-hidden="true">▤</span><h3>Muebles de melamina y pino</h3><p>Diseñamos y fabricamos muebles funcionales y a medida, con terminaciones cuidadas para cada ambiente de tu hogar.</p><span class="service-price">Presupuesto a medida</span></article>
+                  <article class="service-card"><span class="service-icon" aria-hidden="true">▥</span><h3>Reformas</h3><p>Renovamos espacios con mejoras, remodelaciones y terminaciones prolijas, pensadas para adaptar tu casa a tus necesidades.</p><span class="service-price">Presupuesto a medida</span></article>
+                  <article class="service-card"><span class="service-icon" aria-hidden="true">ϟ</span><h3>Electricidad</h3><p>Instalaciones y trabajos eléctricos para tu casa o proyecto.</p><span class="service-price">Consultar trabajo</span></article>
+                  <article class="service-card"><span class="service-icon" aria-hidden="true">✳</span><h3>Mucho más</h3><p>Contanos qué necesitás y buscamos juntos la mejor solución.</p><span class="service-price">Pedí tu presupuesto</span></article>
+                </div>
+              </div>
+            </section>
+            <section class="section" id="trabajos">
+              <div class="wrap">
+                <div class="section-head"><div><p class="section-kicker">Hechos por Bambino</p><h2>Trabajos destacados</h2><p>Proyectos realizados, con sus categorías, fotos y precios o presupuestos cuando estén disponibles.</p></div><a class="button button-primary" href="#contacto">Consultar un trabajo</a></div>
+                <div class="works-grid" id="works-grid"><div class="load-note">Cargando trabajos...</div></div>
+              </div>
+            </section>
+            <section class="section section-muted" id="contacto">
+              <div class="wrap">
+                <div class="section-head"><div><p class="section-kicker">Estamos para ayudarte</p><h2>Hablemos de tu proyecto</h2><p>Escribinos o visitanos. Te respondemos para conocer lo que necesitás y prepararte una propuesta.</p></div></div>
+                <div class="contact-grid">
+                  <div class="contact-card">
+                    <h3>Contacto</h3>
+                    <div class="contact-line"><span class="contact-line-icon" aria-hidden="true">⌖</span><div><strong>Dirección</strong><span>${escapeHtml(config.address || "")}</span></div></div>
+                    <div class="contact-line"><span class="contact-line-icon" aria-hidden="true">◉</span><div><strong>WhatsApp</strong><a href="${escapeHtml(whatsappUrl())}" target="_blank" rel="noopener noreferrer">${escapeHtml(config.whatsapp || "")}</a></div></div>
+                    <div class="contact-line"><span class="contact-line-icon" aria-hidden="true">⌂</span><div><strong>Zona</strong><span>Azul, provincia de Buenos Aires</span></div></div>
+                    <div class="social-links">${socials.map(([name, url]) => `<a class="social-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(name)} ↗</a>`).join("")}</div>
+                    <a class="button button-primary contact-cta" href="${escapeHtml(whatsappUrl())}" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+                  </div>
+                  <iframe class="map-frame" title="Ubicación de Bambino Construcciones en Azul" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(config.address || "Azul, Buenos Aires, Argentina")}&output=embed"></iframe>
+                </div>
+              </div>
+            </section>
+          </main>
+          <footer class="site-footer"><div class="wrap footer-inner">
+            <a class="footer-brand" href="#inicio"><img src="assets/logo.png" alt=""><strong>BAMBINO CONSTRUCCIONES</strong></a>
+            <p>© ${new Date().getFullYear()} Bambino Construcciones · Azul, Buenos Aires</p>
+            <a class="admin-link" href="#gestion">Administrar sitio</a>
+          </div></footer>
+          `;
+        document.getElementById("whatsapp-float").href = whatsappUrl();
+        renderWorks();
+      }
+
+      function renderWorks() {
+        const container = document.getElementById("works-grid");
+        if (!container) return;
+        const featuredWorks = [
+          {
+            category: "Albañilería",
+            title: "Vereda",
+            description: "Construcción de vereda con terminación prolija y resistente, adaptada al espacio disponible.",
+            price: "Consultar presupuesto",
+            photos: ["assets/proyectos/vereda/IMG_1007.jpg"]
+          },
+          {
+            category: "Albañilería",
+            title: "Parrilla con cantero integrado",
+            description: "Parrilla diseñada junto a un cantero integrado para crear un espacio funcional y organizado.",
+            price: "Consultar presupuesto",
+            photos: [
+              "assets/proyectos/parrilla-con-cantero-integrado/IMG_2108.jpg",
+              "assets/proyectos/parrilla-con-cantero-integrado/IMG_2113.jpg"
+            ]
+          },
+          {
+            category: "Muebles de melamina",
+            title: "Vestidor",
+            description: "Diseño y fabricación de vestidor a medida, con espacios para ropa y terminaciones prolijas.",
+            price: "Consultar presupuesto",
+            photos: ["assets/proyectos/vestidor/ACF47B23-6D8B-4763-A693-2B3B67079F61.JPG"]
+          },
+          {
+            category: "Muebles de pino",
+            title: "Mesita con 2 sillitas de pino",
+            description: "Juego infantil de mesa y dos sillitas, fabricado en madera de pino.",
+            price: "Consultar presupuesto",
+            photos: ["assets/proyectos/bambino muebles/Mesita con 2 sillitas pino.png"]
+          }
+        ];
+        const visibleWorks = [...featuredWorks, ...works].slice(0, 8);
+        container.innerHTML = visibleWorks.map((work) => `
+          <article class="work-card">
+            ${photoMarkup(work.photos, work.title, "work-image")}
+            <div class="work-info"><span class="work-category">${escapeHtml(work.category)}</span><h3>${escapeHtml(work.title)}</h3>
+              <p>${escapeHtml(work.description || "Un trabajo realizado por Bambino Construcciones.")}</p>
+              <div class="work-bottom"><span class="work-price">${escapeHtml(work.price || "Consultar presupuesto")}</span><a class="small-link" href="${escapeHtml(whatsappUrl(`Hola, quisiera consultar por ${work.title}.`))}" target="_blank" rel="noopener noreferrer">Consultar ↗</a></div>
+            </div>
+          </article>`).join("");
+      }
+
+      function renderGallery() {
+        const filters = document.getElementById("gallery-filters");
+        const gallery = document.getElementById("gallery-grid");
+        if (!filters || !gallery) return;
+        const categories = ["Todos", ...new Set(works.map((work) => work.category).filter(Boolean))];
+        if (!categories.includes(galleryCategory)) galleryCategory = "Todos";
+        filters.innerHTML = categories.map((category) => `<button class="filter-chip${category === galleryCategory ? " active" : ""}" type="button" data-gallery-filter="${escapeHtml(category)}">${escapeHtml(category)}</button>`).join("");
+        const tiles = works
+          .filter((work) => galleryCategory === "Todos" || work.category === galleryCategory)
+          .flatMap((work) => (work.photos || []).map((path) => ({ work, path })));
+        gallery.innerHTML = tiles.length
+          ? tiles.map(({ work, path }) => `<a class="gallery-tile" href="${escapeHtml(publicImageUrl(path))}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(publicImageUrl(path))}" alt="${escapeHtml(work.title)} · ${escapeHtml(work.category)}" loading="lazy"><span class="gallery-caption">${escapeHtml(work.title)} · ${escapeHtml(work.category)}</span></a>`).join("")
+          : `<div class="empty-note">Todavía no hay fotos en esta categoría. Podés consultar por WhatsApp y contarnos qué trabajo tenés en mente.</div>`;
+      }
+
+      function filteredProducts() {
+        const query = storeSearch.trim().toLocaleLowerCase("es");
+        return products.filter((product) => {
+          const matchesCategory = storeCategory === "Todos" || product.category === storeCategory;
+          const matchesQuery = !query || `${product.name} ${product.code} ${product.category} ${product.brand}`.toLocaleLowerCase("es").includes(query);
+          return matchesCategory && matchesQuery;
+        });
+      }
+
+      function renderStore() {
+        const filterBar = document.getElementById("store-filters");
+        const grid = document.getElementById("product-grid");
+        if (!filterBar || !grid) return;
+        const categories = ["Todos", ...new Set(products.map((product) => product.category).filter(Boolean))];
+        if (!categories.includes(storeCategory)) storeCategory = "Todos";
+        filterBar.innerHTML = categories.map((category) => `<button class="filter-chip${category === storeCategory ? " active" : ""}" type="button" data-store-filter="${escapeHtml(category)}">${escapeHtml(category)}</button>`).join("");
+        const visibleProducts = filteredProducts();
+        if (!products.length) {
+          grid.innerHTML = `<div class="empty-note">La tienda se está preparando. Pronto vas a encontrar los productos disponibles. También podés consultarnos directamente por WhatsApp.</div>`;
+          return;
+        }
+        grid.innerHTML = visibleProducts.length ? visibleProducts.map((product) => `
+          <article class="product-card">
+            ${photoMarkup(product.photos, product.name, "product-image")}
+            <div class="product-info"><span class="product-category">${escapeHtml(product.category || "Bambino")}</span><h3>${escapeHtml(product.name)}</h3>
+              <p>${escapeHtml(product.description || product.brand || "Consultanos por más información.")}</p>
+              <div class="product-bottom"><span class="product-price">${escapeHtml(formatPrice(product.price))}</span>
+                <button type="button" data-cart-add="${escapeHtml(product.id)}"${product.available ? "" : " disabled"}>${product.available ? "＋ Agregar" : "Sin stock"}</button>
+              </div>
+            </div>
+          </article>`).join("") : `<div class="empty-note">No encontramos productos con esa búsqueda.</div>`;
+      }
+
+      function updateCartCount() {
+        const count = [...cart.values()].reduce((sum, item) => sum + item.quantity, 0);
+        const badge = document.getElementById("cart-count");
+        if (badge) badge.textContent = String(count);
+      }
+
+      function renderCart() {
+        const body = document.getElementById("cart-body");
+        if (!body) return;
+        const items = [...cart.values()];
+        const total = items.reduce((sum, item) => sum + (Number(item.product.price) || 0) * item.quantity, 0);
+        body.innerHTML = items.length ? `${items.map(({ product, quantity }) => `
+          <div class="cart-row">
+            <div><strong>${escapeHtml(product.name)}</strong><span>${escapeHtml(formatPrice(product.price))} · ${escapeHtml(product.unit || "unidades")}</span></div>
+            <div class="cart-controls"><button type="button" data-cart-change="${escapeHtml(product.id)}" data-delta="-1" aria-label="Quitar una unidad">−</button><strong>${quantity}</strong><button type="button" data-cart-change="${escapeHtml(product.id)}" data-delta="1" aria-label="Agregar una unidad">＋</button></div>
+          </div>`).join("")}
+          <div class="cart-total"><span>Total de productos con precio publicado</span><span>${money.format(total)}</span></div>
+          <p class="admin-hint">Los productos sin precio publicado se cotizan por WhatsApp. El envío y la disponibilidad final se confirman al responder.</p>`
+          : `<div class="empty-note">Tu carrito está vacío. Agregá productos de la tienda para armar tu pedido.</div>`;
+        const checkout = document.querySelector("[data-checkout]");
+        if (checkout) checkout.disabled = !items.length;
+      }
+
+      function checkoutCart() {
+        const items = [...cart.values()];
+        if (!items.length) return;
+        const lines = items.map(({ product, quantity }) =>
+          `• ${product.name} (${product.code || "sin código"}) x ${quantity} — ${Number(product.price) > 0 ? money.format(Number(product.price) * quantity) : "precio a confirmar"}`
+        );
+        const total = items.reduce((sum, item) => sum + (Number(item.product.price) || 0) * item.quantity, 0);
+        const message = [
+          "Hola Bambino Construcciones, quiero consultar por este pedido:",
+          "",
+          ...lines,
+          "",
+          `Subtotal de productos con precio publicado: ${money.format(total)}`,
+          "Por favor, confirmen disponibilidad, envío y total final."
+        ].join("\n");
+        window.open(whatsappUrl(message), "_blank", "noopener,noreferrer");
+      }
+
+      async function loadPublicData() {
+        if (!supabaseClient) return;
+        const worksResult = await supabaseClient.rpc("bambino_public_portfolio_items");
+        if (worksResult.error) console.error("No se pudo cargar la galería pública:", worksResult.error);
+        else works = Array.isArray(worksResult.data) ? worksResult.data : [];
+      }
+
+      function adminFrame(content) {
+        root.innerHTML = `<main class="admin-page"><div class="wrap">
+          <div class="admin-top"><a href="#inicio">← Volver a la página</a><img src="assets/logo.png" width="48" height="48" alt="Bambino Construcciones"></div>
+          ${content}
+        </div></main>`;
+      }
+
+      function showAdminLogin(message = "") {
+        adminFrame(`<section class="admin-panel admin-login"><h1>Administrar Bambino web</h1>
+          <p>Ingresá con la cuenta del panel Bambino Construcciones para administrar trabajos, fotos y precios.</p>
+          <form id="admin-login-form" class="admin-form">
+            <label class="admin-field full">Correo electrónico<input name="email" type="email" autocomplete="username" required></label>
+            <label class="admin-field full">Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+            <div class="admin-form-actions"><button class="button button-primary" type="submit">Iniciar sesión</button></div>
+            <p class="admin-status full" id="admin-status">${escapeHtml(message)}</p>
+          </form>
+        </section>`);
+      }
+
+      function renderAdminDashboard() {
+        const rows = adminWorks.length ? adminWorks.map((work) => `
+          <div class="admin-work-row">
+            <div><strong>${escapeHtml(work.title)}</strong><span>${escapeHtml(work.category)} · ${work.published ? "Publicado" : "Borrador"} · ${work.photos.length} fotos</span></div>
+            <div class="admin-work-actions"><button type="button" data-edit-work="${escapeHtml(work.id)}">Editar</button><button type="button" data-delete-work="${escapeHtml(work.id)}">Eliminar</button></div>
+          </div>`).join("") : `<div class="empty-note">Todavía no hay trabajos. Agregá el primero para que aparezca en la sección Trabajos y en la galería.</div>`;
+        adminFrame(`<section class="admin-panel">
+          <h1>Trabajos y galería</h1>
+          <p>Agregá trabajos, elegí su categoría, cargá hasta 5 fotos y definí el precio o texto de cotización. Solo lo publicado aparece en la web. Las imágenes se guardan en un espacio público destinado exclusivamente a fotos del sitio.</p>
+          <form id="work-form" class="admin-form">
+            <input type="hidden" name="id">
+            <label class="admin-field">Nombre del trabajo<input name="title" maxlength="100" required placeholder="Ej. Bajo mesada a medida"></label>
+            <label class="admin-field">Categoría<select name="category" required>${WORK_CATEGORIES.map((category) => `<option>${escapeHtml(category)}</option>`).join("")}</select></label>
+            <label class="admin-field">Precio o texto para mostrar<input name="price" maxlength="80" placeholder="Ej. Consultar presupuesto"></label>
+            <label class="admin-field full">Descripción<textarea name="description" maxlength="500" placeholder="Materiales, medidas o detalles del trabajo"></textarea></label>
+            <label class="admin-field full">Fotos del trabajo<input name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,image/avif,image/bmp" multiple><span class="admin-hint" id="work-photo-hint">Hasta 5 fotos por trabajo, máximo 5 MB cada una.</span></label>
+            <label class="admin-field full admin-check"><span><input name="removePhotos" type="checkbox"> Quitar las fotos guardadas</span></label>
+            <label class="admin-field full admin-check"><span><input name="published" type="checkbox" checked> Publicar este trabajo y sus fotos</span></label>
+            <div class="admin-form-actions"><button class="button button-primary" type="submit">Guardar trabajo</button><button class="button" type="button" data-new-work>Limpiar formulario</button></div>
+            <p class="admin-status full" id="admin-status" role="status" aria-live="polite"></p>
+          </form>
+          <h2 style="margin:22px 0 0;font-size:17px">Trabajos cargados</h2>
+          <div class="admin-list">${rows}</div>
+          <div class="admin-form-actions" style="margin-top:20px"><button class="button" type="button" data-admin-signout>Cerrar sesión</button></div>
+        </section>`);
+      }
+
+      function setAdminStatus(message) {
+        const status = document.getElementById("admin-status");
+        if (status) status.textContent = message;
+      }
+
+      function resetWorkForm() {
+        const form = document.getElementById("work-form");
+        if (!form) return;
+        form.reset();
+        form.elements.id.value = "";
+        form.elements.published.checked = true;
+        document.getElementById("work-photo-hint").textContent = "Hasta 5 fotos por trabajo, máximo 5 MB cada una.";
+      }
+
+      function editWork(id) {
+        const work = adminWorks.find((item) => item.id === id);
+        const form = document.getElementById("work-form");
+        if (!work || !form) return;
+        form.elements.id.value = work.id;
+        form.elements.title.value = work.title;
+        form.elements.category.value = work.category;
+        form.elements.price.value = work.price;
+        form.elements.description.value = work.description;
+        form.elements.photos.value = "";
+        form.elements.removePhotos.checked = false;
+        form.elements.published.checked = work.published;
+        document.getElementById("work-photo-hint").textContent = `Tiene ${work.photos.length} fotos guardadas. Si agregás fotos, se suman a las actuales (máximo 5).`;
+        form.scrollIntoView({ behavior: "smooth", block: "start" });
+        form.elements.title.focus();
+      }
+
+      async function verifyStoreOwnerAndLoad(user) {
+        const { data, error } = await supabaseClient.rpc("bambino_is_store_owner");
+        if (error) throw error;
+        if (!data) throw new Error("Esta cuenta no administra la tienda Bambino.");
+        adminUser = user;
+        await loadAdminWorks();
+        renderAdminDashboard();
+      }
+
+      async function loadAdminWorks() {
+        const { data, error } = await supabaseClient.from("bambino_public_portfolio")
+          .select("id,user_id,title,category,description,price,photos,published,created_at")
+          .eq("user_id", adminUser.id)
+          .order("created_at", { ascending: false });
+        if (error) throw error;
+        adminWorks = (data || []).map((work) => ({
+          ...work,
+          photos: Array.isArray(work.photos) ? work.photos : []
+        }));
+      }
+
+      async function openAdmin() {
+        if (!supabaseClient) {
+          showAdminLogin("No se pudo conectar con Supabase. Revisá config.js y la conexión.");
+          return;
+        }
+        adminFrame(`<section class="admin-panel admin-login"><h1>Administrar Bambino web</h1><p>Verificando el acceso...</p></section>`);
+        try {
+          const { data, error } = await supabaseClient.auth.getSession();
+          if (error) throw error;
+          if (!data.session?.user) {
+            showAdminLogin();
+            return;
+          }
+          await verifyStoreOwnerAndLoad(data.session.user);
+        } catch (error) {
+          console.error("No se pudo abrir la administración del sitio:", error);
+          showAdminLogin(error.message || "No se pudo verificar el acceso.");
+        }
+      }
+
+      async function uploadSiteImage(folder, recordId, file) {
+        if (!adminUser) throw new Error("Iniciá sesión para cargar imágenes.");
+        const safeName = file.name.replace(/[\\/\u0000-\u001f]/g, "_");
+        const path = `${adminUser.id}/${folder}/${recordId}/${crypto.randomUUID()}-${safeName}`;
+        const { error } = await supabaseClient.storage.from(STORE_BUCKET).upload(path, file, {
+          cacheControl: "3600",
+          contentType: file.type,
+          upsert: false
+        });
+        if (error) throw error;
+        return path;
+      }
+
+      async function cleanupSiteImages(paths) {
+        if (!paths.length) return;
+        const { error } = await supabaseClient.storage.from(STORE_BUCKET).remove(paths);
+        if (error) throw error;
+      }
+
+      async function saveWork(form) {
+        const data = new FormData(form);
+        const id = String(data.get("id") || "");
+        const existing = adminWorks.find((work) => work.id === id);
+        const title = String(data.get("title") || "").trim();
+        const category = String(data.get("category") || "");
+        const price = String(data.get("price") || "").trim();
+        const description = String(data.get("description") || "").trim();
+        const files = [...form.elements.photos.files];
+        const removePhotos = data.get("removePhotos") === "on";
+        const oldPhotos = existing?.photos || [];
+        if (!title || !WORK_CATEGORIES.includes(category)) {
+          setAdminStatus("Completá el nombre y la categoría.");
+          return;
+        }
+        if (files.some((file) => !IMAGE_TYPES.has(file.type) || file.size > 5 * 1024 * 1024)) {
+          setAdminStatus("Usá fotos JPG, PNG, WebP, GIF, HEIC, AVIF o BMP de hasta 5 MB.");
+          return;
+        }
+        if ((removePhotos ? files.length : oldPhotos.length + files.length) > 5) {
+          setAdminStatus("Cada trabajo admite hasta 5 fotos.");
+          return;
+        }
+        const workId = id || crypto.randomUUID();
+        const uploadedPhotos = [];
+        try {
+          for (const file of files) uploadedPhotos.push(await uploadSiteImage("portfolio", workId, file));
+        } catch (error) {
+          try { await cleanupSiteImages(uploadedPhotos); } catch (cleanupError) {
+            console.error("No se pudieron limpiar imágenes cargadas parcialmente:", cleanupError);
+          }
+          console.error("No se pudieron cargar las fotos del trabajo:", error);
+          setAdminStatus(error.message || "No se pudieron cargar las fotos.");
+          return;
+        }
+        const row = {
+          id: workId,
+          user_id: adminUser.id,
+          title,
+          category,
+          description,
+          price,
+          photos: [...(removePhotos ? [] : oldPhotos), ...uploadedPhotos],
+          published: data.get("published") === "on"
+        };
+        const { error } = await supabaseClient.from("bambino_public_portfolio").upsert(row, { onConflict: "id" });
+        if (error) {
+          try { await cleanupSiteImages(uploadedPhotos); } catch (cleanupError) {
+            console.error("No se pudieron limpiar las fotos de un trabajo que no se guardó:", cleanupError);
+          }
+          console.error("No se pudo guardar el trabajo:", error);
+          setAdminStatus(error.message || "No se pudo guardar el trabajo.");
+          return;
+        }
+        if (removePhotos && oldPhotos.length) {
+          try { await cleanupSiteImages(oldPhotos); } catch (error) {
+            console.error("El trabajo se guardó, pero algunas fotos anteriores no se pudieron quitar:", error);
+            setAdminStatus("Trabajo guardado, pero no se pudieron quitar todas las fotos anteriores.");
+          }
+        }
+        await loadAdminWorks();
+        await loadPublicData();
+        renderAdminDashboard();
+        setAdminStatus(existing ? "Trabajo actualizado." : "Trabajo agregado.");
+      }
+
+      async function deleteWork(id) {
+        const work = adminWorks.find((item) => item.id === id);
+        if (!work || !window.confirm(`¿Eliminar “${work.title}” y sus fotos?`)) return;
+        const { error } = await supabaseClient.from("bambino_public_portfolio").delete()
+          .eq("id", work.id).eq("user_id", adminUser.id);
+        if (error) {
+          console.error("No se pudo eliminar el trabajo:", error);
+          setAdminStatus(error.message || "No se pudo eliminar el trabajo.");
+          return;
+        }
+        try { await cleanupSiteImages(work.photos); } catch (error) {
+          console.error("El trabajo se eliminó, pero no se pudieron quitar todas sus fotos:", error);
+          setAdminStatus("Trabajo eliminado; algunas fotos huérfanas no se pudieron quitar.");
+        }
+        await loadAdminWorks();
+        await loadPublicData();
+        renderAdminDashboard();
+        setAdminStatus("Trabajo eliminado.");
+      }
+
+      root.addEventListener("click", async (event) => {
+        const navLink = event.target.closest("#main-nav a");
+        if (navLink) {
+          document.getElementById("main-nav").classList.remove("open");
+          const menuButton = document.querySelector("[data-menu]");
+          if (menuButton) menuButton.setAttribute("aria-expanded", "false");
+          return;
+        }
+        const target = event.target.closest("button");
+        if (target?.hasAttribute("data-menu")) {
+          const nav = document.getElementById("main-nav");
+          nav.classList.toggle("open");
+          target.setAttribute("aria-expanded", String(nav.classList.contains("open")));
+          return;
+        }
+        if (target?.hasAttribute("data-open-cart")) {
+          renderCart();
+          document.getElementById("cart-dialog").showModal();
+          return;
+        }
+        if (target?.hasAttribute("data-close-cart")) {
+          document.getElementById("cart-dialog").close();
+          return;
+        }
+        if (target?.hasAttribute("data-checkout")) { checkoutCart(); return; }
+        if (target?.dataset.cartAdd) {
+          const product = products.find((item) => item.id === target.dataset.cartAdd);
+          if (product?.available) {
+            const current = cart.get(product.id);
+            cart.set(product.id, { product, quantity: (current?.quantity || 0) + 1 });
+            updateCartCount();
+            renderCart();
+          }
+          return;
+        }
+        if (target?.dataset.cartChange) {
+          const item = cart.get(target.dataset.cartChange);
+          if (item) {
+            item.quantity += Number(target.dataset.delta);
+            if (item.quantity <= 0) cart.delete(target.dataset.cartChange);
+            else cart.set(target.dataset.cartChange, item);
+            updateCartCount();
+            renderCart();
+          }
+          return;
+        }
+        if (target?.dataset.storeFilter) {
+          storeCategory = target.dataset.storeFilter;
+          renderStore();
+          return;
+        }
+        if (target?.dataset.galleryFilter) {
+          galleryCategory = target.dataset.galleryFilter;
+          renderGallery();
+          return;
+        }
+        if (target?.hasAttribute("data-new-work")) { resetWorkForm(); return; }
+        if (target?.dataset.editWork) { editWork(target.dataset.editWork); return; }
+        if (target?.dataset.deleteWork) {
+          try { await deleteWork(target.dataset.deleteWork); } catch (error) {
+            console.error("No se pudo completar la eliminación del trabajo:", error);
+            setAdminStatus(error.message || "No se pudo completar la eliminación.");
+          }
+          return;
+        }
+        if (target?.hasAttribute("data-admin-signout")) {
+          try {
+            const { error } = await supabaseClient.auth.signOut();
+            if (error) throw error;
+            adminUser = null;
+            adminWorks = [];
+            showAdminLogin("Sesión cerrada.");
+          } catch (error) {
+            console.error("No se pudo cerrar la sesión de administración:", error);
+            setAdminStatus(error.message || "No se pudo cerrar la sesión.");
+          }
+        }
+      });
+
+      root.addEventListener("input", (event) => {
+        if (event.target.id === "store-search") {
+          storeSearch = event.target.value;
+          renderStore();
+          const input = document.getElementById("store-search");
+          input.value = storeSearch;
+          input.focus();
+        }
+      });
+
+      root.addEventListener("submit", async (event) => {
+        if (event.target.id === "admin-login-form") {
+          event.preventDefault();
+          const form = event.target;
+          try {
+            const { error, data } = await supabaseClient.auth.signInWithPassword({
+              email: form.elements.email.value.trim(),
+              password: form.elements.password.value
+            });
+            if (error) throw error;
+            await verifyStoreOwnerAndLoad(data.user);
+          } catch (error) {
+            console.error("La cuenta no pudo acceder a la tienda Bambino:", error);
+            try { await supabaseClient.auth.signOut(); } catch (signOutError) {
+              console.error("No se pudo cerrar la sesión no autorizada:", signOutError);
+            }
+            adminUser = null;
+            showAdminLogin(error.message || "No se pudo verificar la cuenta.");
+          }
+          return;
+        }
+        if (event.target.id === "work-form") {
+          event.preventDefault();
+          try { await saveWork(event.target); } catch (error) {
+            console.error("No se pudo guardar el trabajo:", error);
+            setAdminStatus(error.message || "No se pudo guardar el trabajo.");
+          }
+        }
+      });
+
+      document.getElementById("whatsapp-float").href = whatsappUrl();
+      window.addEventListener("hashchange", () => {
+        if (location.hash === "#gestion") openAdmin();
+        else if (root.querySelector(".admin-page")) {
+          renderShell();
+          loadPublicData().then(renderShell).catch((error) => console.error("No se pudo cargar el contenido público:", error));
+        }
+      });
+
+      if (window.supabase?.createClient && config.supabaseUrl && config.supabaseAnonKey) {
+        supabaseClient = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey, {
+          auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
+        });
+      }
+      renderShell();
+      if (location.hash === "#gestion") openAdmin();
+      else loadPublicData().then(renderShell).catch((error) => console.error("No se pudo cargar el contenido público:", error));
+    })();
+  </script>
+</body>
+</html>

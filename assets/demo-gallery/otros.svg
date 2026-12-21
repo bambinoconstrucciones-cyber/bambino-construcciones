@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="title">
+  <title id="title">Ilustración de prueba de herramientas y otros trabajos</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f3e8d9"/><stop offset="1" stop-color="#ded0bf"/></linearGradient>
+    <linearGradient id="tool" x2="1" y2="1"><stop stop-color="#646b70"/><stop offset="1" stop-color="#343b41"/></linearGradient>
+  </defs>
+  <rect width="900" height="640" fill="url(#bg)"/>
+  <path d="M0 494h900v146H0z" fill="#b69c7e"/>
+  <rect x="145" y="196" width="610" height="300" rx="18" fill="#bd713c" stroke="#8e512c" stroke-width="12"/>
+  <path d="M145 266h610" stroke="#8e512c" stroke-width="12"/>
+  <rect x="344" y="166" width="212" height="58" rx="25" fill="none" stroke="#555d62" stroke-width="22"/>
+  <path d="m310 342 118-116 51 51-119 118z" fill="url(#tool)" stroke="#30373c" stroke-width="8" stroke-linejoin="round"/>
+  <path d="m400 315 39 39-129 131-39-39z" fill="#c58a4d"/>
+  <path d="m522 304 42 13 73 176-45 18-75-177z" fill="#6f8590"/>
+  <circle cx="593" cy="292" r="49" fill="none" stroke="#515b61" stroke-width="22"/>
+  <path d="m592 243 28-37m-68 120-36 28" stroke="#515b61" stroke-width="18" stroke-linecap="round"/>
+  <rect x="30" y="566" width="245" height="40" rx="20" fill="#fffdf8" opacity=".9"/>
+  <text x="152" y="592" text-anchor="middle" fill="#604c39" font-family="Arial,sans-serif" font-size="17" font-weight="700">IMAGEN ILUSTRATIVA DE PRUEBA</text>
+</svg>

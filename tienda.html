@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tienda online de Bambino Construcciones. Pedidos directos por WhatsApp.">
+  <link rel="icon" type="image/png" href="assets/logo-tab.png">
+  <title>Tienda online | Bambino Construcciones</title>
+  <link rel="stylesheet" href="site-pages.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Bambino Construcciones, inicio">
+        <img src="assets/logo.png" alt="">
+        <span class="brand-copy"><strong>BAMBINO CONSTRUCCIONES</strong><span>Diseño · Oficio · Confianza</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a><a href="index.html#trabajos">Trabajos</a><a href="fotos.html">Fotos</a><a href="tienda.html" aria-current="page">Tienda</a><a href="index.html#contacto">Contacto</a>
+      </nav>
+      <button class="button cart-button" type="button" data-open-cart aria-label="Abrir carrito">Carrito <span class="cart-count" id="cart-count">0</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="page-intro">
+      <div class="wrap">
+        <p class="eyebrow">Tienda online</p>
+        <h1>Elegí tus productos</h1>
+        <p class="intro-copy">   Armá tu pedido y envialo directamente por WhatsApp; la disponibilidad final se confirma al responder.</p>
+      </div>
+    </section>
+    <section class="content-section">
+      <div class="wrap">
+        <div class="toolbar">
+          <input class="search" id="store-search" type="search" placeholder="Buscar un producto..." aria-label="Buscar productos">
+          <div class="filters" id="store-filters" aria-label="Filtrar productos por categoría"></div>
+        </div>
+        <div class="product-grid" id="product-grid" aria-live="polite">
+          <div class="status-note">Cargando productos...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner">
+    <a class="footer-brand" href="index.html"><img src="assets/logo.png" alt=""><strong>BAMBINO CONSTRUCCIONES</strong></a>
+    <p>© <span data-year></span> Bambino Construcciones · Azul, Buenos Aires</p>
+  </div></footer>
+  <a class="whatsapp-float" data-whatsapp href="#" target="_blank" rel="noopener noreferrer" aria-label="Escribir a Bambino Construcciones por WhatsApp">WA</a>
+  <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+    <div class="dialog-head"><div><h2 id="cart-title">Tu carrito</h2><p>Revisá tu pedido antes de enviarlo.</p></div><button class="close-button" type="button" data-close-cart aria-label="Cerrar carrito">×</button></div>
+    <div class="cart-body" id="cart-body"></div>
+    <div class="dialog-actions"><button class="button" type="button" data-checkout>Enviar pedido por WhatsApp ↗</button></div>
+  </dialog>
+  <dialog class="product-detail-dialog" id="product-detail-dialog" aria-labelledby="detail-title">
+    <div class="product-detail-head">
+      <span class="eyebrow">Detalle del producto</span>
+      <button class="close-button" type="button" data-close-detail aria-label="Cerrar detalle">×</button>
+    </div>
+    <div class="product-detail-content">
+      <div class="detail-gallery">
+        <div class="detail-main-image" id="detail-main-image"></div>
+        <div class="detail-thumbnails" id="detail-thumbnails" aria-label="Más fotos del producto"></div>
+      </div>
+      <section class="detail-info">
+        <span class="product-category" id="detail-category"></span>
+        <h2 id="detail-title"></h2>
+        <p class="detail-description" id="detail-description"></p>
+        <dl class="detail-list">
+          <div id="detail-code-row"><dt>Código</dt><dd id="detail-code"></dd></div>
+          <div id="detail-brand-row"><dt>Marca</dt><dd id="detail-brand"></dd></div>
+          <div id="detail-unit-row"><dt>Unidad</dt><dd id="detail-unit"></dd></div>
+        </dl>
+        <p class="detail-price" id="detail-price"></p>
+        <p class="detail-availability" id="detail-availability"></p>
+        <button class="button" type="button" data-detail-add>Agregar al carrito</button>
+      </section>
+    </div>
+  </dialog>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="tienda.js" defer></script>
+</body>
+</html>

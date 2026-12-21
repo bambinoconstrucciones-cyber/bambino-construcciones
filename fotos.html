@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fotos de trabajos de Bambino Construcciones en Azul.">
+  <link rel="icon" type="image/png" href="assets/logo-tab.png">
+  <title>Fotos de trabajos | Bambino Construcciones</title>
+  <link rel="stylesheet" href="site-pages.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Bambino Construcciones, inicio">
+        <img src="assets/logo.png" alt="">
+        <span class="brand-copy"><strong>BAMBINO CONSTRUCCIONES</strong><span>Diseño · Oficio · Confianza</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a><a href="index.html#trabajos">Trabajos</a><a href="fotos.html" aria-current="page">Fotos</a><a href="tienda.html">Tienda</a><a href="index.html#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="page-intro">
+      <div class="wrap">
+        <p class="eyebrow">Galería por categorías</p>
+        <h1>Fotos de nuestros trabajos</h1>
+        <p class="intro-copy">Explorá la galería de Bambino Construcciones organizada por tipo de trabajo.</p>
+      </div>
+    </section>
+    <section class="content-section">
+      <div class="wrap">
+        <div class="toolbar"><div class="filters" id="gallery-filters" aria-label="Filtrar fotos por categoría"></div></div>
+        <div class="status-note gallery-notice" id="gallery-notice" role="status" hidden></div>
+        <div class="gallery-grid" id="gallery-grid" aria-live="polite">
+          <div class="status-note">Cargando fotos...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner">
+    <a class="footer-brand" href="index.html"><img src="assets/logo.png" alt=""><strong>BAMBINO CONSTRUCCIONES</strong></a>
+    <p>© <span data-year></span> Bambino Construcciones · Azul, Buenos Aires</p>
+  </div></footer>
+  <a class="whatsapp-float" data-whatsapp href="#" target="_blank" rel="noopener noreferrer" aria-label="Escribir a Bambino Construcciones por WhatsApp">WA</a>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="fotos.js" defer></script>
+</body>
+</html>

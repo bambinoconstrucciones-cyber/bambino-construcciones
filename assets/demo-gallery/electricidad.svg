@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="title">
+  <title id="title">Ilustración de prueba de un trabajo de electricidad</title>
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#eaf0f3"/><stop offset="1" stop-color="#c9d6dd"/></linearGradient>
+    <linearGradient id="plate" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e1e6e8"/></linearGradient>
+  </defs>
+  <rect width="900" height="640" fill="url(#wall)"/>
+  <path d="M0 510h900v130H0z" fill="#9baeb8"/>
+  <path d="M105 0v510m690-510v510" stroke="#fff" stroke-width="9" opacity=".35"/>
+  <path d="M170 100h560v405H170z" fill="#d9e2e5" opacity=".65"/>
+  <rect x="312" y="143" width="276" height="290" rx="28" fill="#a4b2b7" opacity=".5"/>
+  <rect x="292" y="120" width="276" height="290" rx="28" fill="url(#plate)" stroke="#aab7bb" stroke-width="8"/>
+  <rect x="365" y="188" width="129" height="72" rx="15" fill="#f5f6f3" stroke="#c3ccce" stroke-width="5"/>
+  <circle cx="408" cy="222" r="9" fill="#677a82"/><circle cx="451" cy="222" r="9" fill="#677a82"/>
+  <rect x="366" y="294" width="126" height="61" rx="13" fill="#f5f6f3" stroke="#c3ccce" stroke-width="5"/>
+  <path d="m658 142-72 141h55l-38 119 110-165h-61l48-95z" fill="#e76d2c" stroke="#fff2d6" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="30" y="566" width="245" height="40" rx="20" fill="#fffdf8" opacity=".9"/>
+  <text x="152" y="592" text-anchor="middle" fill="#604c39" font-family="Arial,sans-serif" font-size="17" font-weight="700">IMAGEN ILUSTRATIVA DE PRUEBA</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="title">
+  <title id="title">Ilustración de prueba de un mueble de pino</title>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#e9f0e8"/><stop offset="1" stop-color="#c5d3c3"/></linearGradient>
+    <linearGradient id="wood" x2="1" y2="1"><stop stop-color="#d9a962"/><stop offset=".5" stop-color="#bb8140"/><stop offset="1" stop-color="#e0b56d"/></linearGradient>
+  </defs>
+  <rect width="900" height="640" fill="url(#bg)"/>
+  <circle cx="720" cy="110" r="62" fill="#fff4d8" opacity=".65"/>
+  <path d="M0 490h900v150H0z" fill="#afbfaa"/>
+  <path d="M190 238h520l-28 55H218z" fill="#956333"/>
+  <path d="M210 213h480l20 36H190z" fill="url(#wood)" stroke="#9e6d37" stroke-width="7"/>
+  <path d="M260 275v245m380-245v245" stroke="#9d6835" stroke-width="27"/>
+  <path d="M273 294v211m354-211v211" stroke="#d4a15b" stroke-width="7" opacity=".8"/>
+  <path d="M219 258c120-18 280 15 441-3M245 229c110 10 270-17 405 3" fill="none" stroke="#f1ca86" stroke-width="4" opacity=".8"/>
+  <path d="M366 206c27-24 70-22 95 0" fill="none" stroke="#a16b34" stroke-width="3" opacity=".8"/>
+  <rect x="30" y="566" width="245" height="40" rx="20" fill="#fffdf8" opacity=".9"/>
+  <text x="152" y="592" text-anchor="middle" fill="#604c39" font-family="Arial,sans-serif" font-size="17" font-weight="700">IMAGEN ILUSTRATIVA DE PRUEBA</text>
+</svg>
